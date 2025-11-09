@@ -9,6 +9,19 @@
 - If there are at least three backends online at all times, there will be no data loss.
 - There will be at least 1 and up to 10 keepers. Keepers may join and leave at will, but at any time there will be at least 1 keeper online.
 
+### Run
+$ cargo run --bin bins-mkcfg -- --backs 3 --keeps 1
+
+This will generate a file called bins.json under the current directory. 
+--backs 3 means there will be in total three back-end servers and --keeps 1 means that there will be one keeper. For bins-mkcfg, there can be at most 300 back-ends and 10 keepers.
+
+1. Launch the backend 
+cargo run --bin bins-back
+2. Run the keeper 
+$ cargo run --bin bins-keep
+3. Use the frontend 
+cargo run --bin trib-front -- -s lab
+
 ### Backends
 
 Our backends can be in one of three states: 1. Dead, 2. Ready or 3. Joining. The joining state corresponds to a backend which is alive but does not have the right data to start its operations (we require that a keeper mark this backend ready). A ready backend is in operational state (read and write requests to it can be made). A special key is set in the backend when a keeper marks it as ready after data movement.
