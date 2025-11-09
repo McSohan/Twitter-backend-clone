@@ -3,6 +3,12 @@
 ### Overview 
 ![88205](https://github.com/user-attachments/assets/f2b28ed6-588b-4e4e-a390-072d794e195c)
 
+## Operational Requirements
+
+- There could be up to 300 backends. Backends may join and leave at will, but you can assume that at any time there will be at least one backend online.
+- If there are at least three backends online at all times, there will be no data loss.
+- There will be at least 1 and up to 10 keepers. Keepers may join and leave at will, but at any time there will be at least 1 keeper online.
+
 ### Backends
 
 Our backends can be in one of three states: 1. Dead, 2. Ready or 3. Joining. The joining state corresponds to a backend which is alive but does not have the right data to start its operations (we require that a keeper mark this backend ready). A ready backend is in operational state (read and write requests to it can be made). A special key is set in the backend when a keeper marks it as ready after data movement.
@@ -82,3 +88,5 @@ A keeper runs 5 threads for its operation --
         D: 2,3,4 --> 3,4  (remove 2 as it is no longer the backup for it)
 
         E: 3,4,5 --> 4,5   (remove 3 as it is no longer the backup for it)
+
+
